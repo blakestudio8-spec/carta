@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Marta</title>
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --card: #15151b;
+      --border: #262631;
+      --text: #ededf2;
+      --muted: #9494a3;
+      --accent: #e15b75;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      line-height: 1.75;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .cover {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cover h1 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    .cover p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-open {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.75rem 1.85rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-open:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .letter {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem 2rem;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-header span {
+      font-size: 0.82rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .letter-body p {
+      margin-bottom: 1.15rem;
+      font-size: 1.02rem;
+    }
+
+    .letter-body p:last-of-type {
+      margin-bottom: 1.5rem;
+    }
+
+    .pd {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="cover" id="cover">
+      <h1>Tienes un mensaje</h1>
+      <p>Hecho especialmente para ti, Marta</p>
+      <button class="btn-open" id="openBtn">Abrir carta</button>
+    </section>
+
+    <article class="letter" id="letter">
+      <div class="letter-header">
+        <span>Para Marta</span>
+      </div>
+      <div class="letter-body">
+        <p>Holaaa Marta, sé que está pasando todo muy rápido, y no digo que esté mal, todo lo contrario: me siento súper bien contigo. Quería recordarte que, aunque llevemos solo un mes, estoy muy a gusto contigo de verdad. Estuve dándole vueltas a una cosa, pero prefiero dejarla estar porque no quiero meterte presión ni mucho menos.</p>
+        <p>Dejando atrás las bromas y eso, haces que me vea mejor con tus cumplidos, con todas las llamadas, las pelis, las quedadas... Me lo paso genial contigo y contigo siento que ya no estoy solo.</p>
+        <p>Y una persona tan buena y tan guapa como tú no puede pensar nunca que está por debajo de nadie ni que no vale nada; todo lo contrario, te lo digo de verdad.</p>
+        <p>Ojalá todo siga así de bien, y si alguna vez surge algún problema, que sepamos hablarlo y sacarlo adelante, porque no quiero perder el contacto contigo nunca. Te quiero ☺️❤️</p>
+      </div>
+      <p class="pd">(PD: perdón si la carta es un poco sencilla, pero es lo mejor que sé hacerlo y sale de verdad)</p>
+    </article>
+  </main>
+
+  <script>
+    const openBtn = document.getElementById('openBtn');
+    const cover = document.getElementById('cover');
+    const letter = document.getElementById('letter');
+
+    openBtn.addEventListener('click', () => {
+      cover.style.opacity = '0';
+      cover.style.transform = 'translateY(-10px)';
+
+      setTimeout(() => {
+        cover.style.display = 'none';
+        letter.style.display = 'block';
+        requestAnimationFrame(() => {
+          letter.classList.add('visible');
+        });
+      }, 350);
+    });
+  </script>
+</body>
+</html>
